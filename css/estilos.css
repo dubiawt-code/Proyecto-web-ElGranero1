@@ -211,3 +211,59 @@ body.carrito-abierto { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+
+
+
+
+/* Boton de desplazamiento interactivo */
+
+}
+.btn-subir {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: var(--rojo);
+  color: var(--blanco);
+  border: none;
+  font-size: 1.3rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  z-index: 1030;   /* Por encima del contenido, pero debajo de modales/offCanvas de Bootstrap */
+
+
+
+/* Oculto por defecto con transición suave */
+opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.2s ease, visibility 0.3s;
+}
+
+.btn-subir.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.btn-subir:hover,
+.btn-subir:focus-visible {
+  background-color: var(--rojo-hover);
+  outline: 2px solid var(--texto);
+  outline-offset: 2px;
+}
+
+/* Ajuste para pantallas pequeñas (móviles) */
+@media (max-width: 576px) {
+  .btn-subir {
+    bottom: 16px;
+    right: 16px;
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+  }
+}
