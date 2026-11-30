@@ -90,3 +90,41 @@ La identidad visual definitiva está definida en `css/kit.css`. Todos los compon
 
 <img width="2040" height="3291" alt="boceto jpg" src="https://github.com/user-attachments/assets/136a9419-a054-4c4b-8414-e9f76b36e1a8" />
 
+### Avance 1 — Estructura, navegación y primeras páginas
+
+- [x] Crear la estructura de archivos y carpetas del proyecto.
+- [x] Crear las cinco páginas HTML.
+- [x] Definir el kit con variables de la marca, fuente, botones y tarjetas.
+- [x] Separar el kit de los estilos de estructura y responsive.
+- [x] Unificar la estructura del menú y el pie de página en las cinco páginas.
+- [x] Incorporar contenido del emprendimiento, imágenes con atributos `alt` y estilos adaptables.
+- [x] Corregir rutas locales de navegación, imágenes, CSS y JavaScript.
+- [x] Definir estados de foco visible para la navegación por teclado.
+
+### Avance 2 — Revisión del cliente y calidad
+
+- [x] Incorporar restricciones y mensajes de validación en los formularios de contacto y domicilio.
+- [x] Ajustar tarjetas, menú, tablas y carrito lateral a pantallas pequeñas.
+- [x] Realizar pruebas aisladas en Chromium a 320, 360, 640 y 1280 px sin desplazamiento horizontal del documento.
+
+### Mejoras adicionales de JavaScript
+
+- [x] Implementar un carrito lateral desplegable.
+- [x] Agregar productos y ofertas, modificar cantidades, eliminar artículos y vaciar el carrito.
+- [x] Actualizar el contador, subtotales y total automáticamente.
+- [x] Implementar persistencia del carrito mediante `localStorage`.
+- [x] Incorporar búsqueda de productos y navegación directa por categorías.
+- [x] Preparar un resumen de pedido que el usuario puede revisar y enviar manualmente por WhatsApp.
+
+## Cambios por la revisión del cliente
+
+Pendiente de recibir y documentar comentarios reales del emprendedor o del instructor. Se deben registrar al menos tres cambios aplicados, indicando quién realizó cada modificación.
+
+| El cliente pidió | Qué hicimos | Quién |
+|---|---|---|
+| Pendiente de recibir | Pendiente de aplicar | Por definir |
+| Pendiente de recibir | Pendiente de aplicar | Por definir |
+| Pendiente de recibir | Pendiente de aplicar | Por definir |
+
+Las solicitudes que no puedan implementarse con el alcance actual del proyecto se anotarán como mejoras futuras. El sitio prepara pedidos localmente; no cuenta con pagos en línea, inventario sincronizado ni confirmación automática de pedidos.
+
