@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini-Mercado El Granero - Catálogo</title>
+    <meta name="description" content="Catálogo de despensa, fruver, lácteos y aseo con entrega a domicilio.">
+    <meta property="og:title" content="Mini-Mercado El Granero - Catálogo">
+    <meta property="og:description" content="Catálogo de despensa, fruver, lácteos y aseo con entrega a domicilio.">
+    <meta property="og:type" content="website">
+    <!-- Al publicar: agregar og:image con URL HTTPS absoluta de assets/img/logo.jpg (ver README). -->
+    <link rel="icon" type="image/jpeg" href="../assets/img/logo.jpg">
+    <!-- Bootstrap va ANTES de kit.css -->
+    <link href="../vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/kit.css">
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="encabezado">
+        <div class="container top-bar">
+            <a class="logo" href="../index.html">
+                <img src="../assets/img/logo.jpg" alt="Logo de El Granero, abastos y víveres" width="64" height="86">
+                <span>Mini-Mercado<br>El Granero</span>
+            </a>
+            <form class="buscador" role="search" action="../pages/productos.html" method="get">
+                <label for="buscar" class="visually-hidden">Buscar productos</label>
+                <input id="buscar" name="q" type="search" placeholder="Buscar productos..." maxlength="100">
+                <button type="submit" class="btn-buscar" aria-label="Buscar productos"><img src="../assets/icons/lupa.webp" alt="" width="18" height="18"></button>
+            </form>
+            <a href="carrito.html" id="carrito" aria-label="Ver carrito de compras">
+                <img src="../assets/icons/carrito.webp" alt="" width="24" height="24">
+                <span id="contador-carrito">0</span>
+            </a>
+        </div>
+        <nav class="navbar navbar-expand-md menu-principal border-top" aria-label="Menú principal">
+            <div class="container">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="productos.html" aria-current="page">Catálogo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="ofertas.html">Ofertas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../pages/carrito.html">Carrito</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="contenido" class="container" tabindex="-1">
+        <h1>Nuestro catálogo</h1>
+
+        <nav id="categorias" class="filtros-categorias" aria-label="Ir a una categoría">
+            <a href="#categorias" data-categoria="todos">Todos</a>
+            <a href="#despensa" data-categoria="despensa">Despensa</a>
+            <a href="#fruver" data-categoria="fruver">Fruver</a>
+            <a href="#lacteos" data-categoria="lacteos">Lácteos</a>
+            <a href="#aseo" data-categoria="aseo">Aseo</a>
+        </nav>
+        <p id="estado-busqueda" role="status" class="estado-busqueda"></p>
+        <p id="sin-resultados" class="alerta alerta-info" hidden>No encontramos productos con esa búsqueda. Prueba otro nombre.</p>
+
+        <section id="despensa" tabindex="-1" aria-labelledby="t-despensa">
+            <h2 id="t-despensa">Despensa</h2>
+            <div class="productos-grid">
+                <article class="producto-card" data-id="1">
+                    <div class="producto-imagen">
+
+                        <img src="../assets/img/productos_granero/arroz.webp" alt="Arroz Blanco 1kg" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Arroz Blanco 1kg</h3>
+                        <p class="precio">$4.500</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Arroz Blanco 1kg">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Arroz Blanco 1kg">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Arroz Blanco 1kg al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="2">
+                    <div class="producto-imagen">
+
+                        <img src="../assets/img/productos_granero/aceite.webp" alt="Aceite Vegetal 1000ml" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Aceite Vegetal 1000ml</h3>
+                        <p class="precio">$9.200</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Aceite Vegetal 1000ml">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Aceite Vegetal 1000ml">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Aceite Vegetal 1000ml al carrito">Agregar</button>
+                    </div>
+                </article>
+                <!-- 12 productos adicionales en Despensa -->
+                <article class="producto-card" data-id="7">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/frijol.webp" alt="Fríjol Cargamanto 500g" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Fríjol Cargamanto 500g</h3>
+                        <p class="precio">$5.800</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Fríjol Cargamanto 500g">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Fríjol Cargamanto 500g">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Fríjol Cargamanto 500g al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="8">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/lenteja.webp" alt="Lenteja Pardina 500g" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Lenteja Pardina 500g</h3>
+                        <p class="precio">$3.600</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Lenteja Pardina 500g">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Lenteja Pardina 500g">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Lenteja Pardina 500g al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="9">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/azucar.webp" alt="Azúcar Blanca 1kg" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Azúcar Blanca 1kg</h3>
+                        <p class="precio">$4.200</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Azúcar Blanca 1kg">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Azúcar Blanca 1kg">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Azúcar Blanca 1kg al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="10">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/sal.webp" alt="Sal Refinada 1kg" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Sal Refinada 1kg</h3>
+                        <p class="precio">$2.100</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Sal Refinada 1kg">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Sal Refinada 1kg">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Sal Refinada 1kg al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="11">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/panela.webp" alt="Panela Redonda 500g" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Panela Redonda 500g</h3>
+                        <p class="precio">$3.400</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Panela Redonda 500g">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Panela Redonda 500g">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Panela Redonda 500g al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="12">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/cafe.webp" alt="Café Molido 250g" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Café Molido 250g</h3>
+                        <p class="precio">$7.500</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Café Molido 250g">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Café Molido 250g">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Café Molido 250g al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="13">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/chocolate.webp" alt="Chocolate de Mesa 250g" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Chocolate de Mesa 250g</h3>
+                        <p class="precio">$5.200</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Chocolate de Mesa 250g">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Chocolate de Mesa 250g">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Chocolate de Mesa 250g al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="14">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/arina.webp" alt="Harina de Maíz Blanco 1kg" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Harina de Maíz Blanco 1kg</h3>
+                        <p class="precio">$4.100</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Harina de Maíz Blanco 1kg">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Harina de Maíz Blanco 1kg">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Harina de Maíz Blanco 1kg al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="15">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/pasta.webp" alt="Pasta Espagueti 500g" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Pasta Espagueti 500g</h3>
+                        <p class="precio">$3.100</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Pasta Espagueti 500g">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Pasta Espagueti 500g">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Pasta Espagueti 500g al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="16">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/atun.webp" alt="Atún en Aceite 170g" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Atún en Aceite 170g</h3>
+                        <p class="precio">$6.400</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Atún en Aceite 170g">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Atún en Aceite 170g">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Atún en Aceite 170g al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="17">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/saltin.webp" alt="Galletas Saltinas 3 Tacos" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Galletas Saltinas 3 Tacos</h3>
+                        <p class="precio">$4.900</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Galletas Saltinas 3 Tacos">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Galletas Saltinas 3 Tacos">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Galletas Saltinas 3 Tacos al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="18">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/avena.webp" alt="Avena en Hojuelas 500g" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Avena en Hojuelas 500g</h3>
+                        <p class="precio">$3.700</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Avena en Hojuelas 500g">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Avena en Hojuelas 500g">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Avena en Hojuelas 500g al carrito">Agregar</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="fruver" tabindex="-1" aria-labelledby="t-fruver">
+            <h2 id="t-fruver">Fruver</h2>
+            <div class="productos-grid">
+                <article class="producto-card" data-id="3">
+                    <div class="producto-imagen">
+
+                        <img src="../assets/img/productos_granero/papa.webp" alt="Papa Capira 1kg" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Papa Capira 1kg</h3>
+                        <p class="precio">$3.200</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Papa Capira 1kg">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Papa Capira 1kg">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Papa Capira 1kg al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="4">
+                    <div class="producto-imagen">
+
+                        <img src="../assets/img/productos_granero/banano.webp" alt="Banano Criollo 1kg" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Banano Criollo 1kg</h3>
+                        <p class="precio">$2.800</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Banano Criollo 1kg">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Banano Criollo 1kg">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Banano Criollo 1kg al carrito">Agregar</button>
+                    </div>
+                </article>
+                <!-- 12 productos adicionales en Fruver -->
+                <article class="producto-card" data-id="19">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/tomate.webp" alt="Tomate Chonto 1kg" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Tomate Chonto 1kg</h3>
+                        <p class="precio">$3.500</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Tomate Chonto 1kg">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Tomate Chonto 1kg">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Tomate Chonto 1kg al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="20">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/cebolla.webp" alt="Cebolla Cabezona Blanca 1kg" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Cebolla Cabezona Blanca 1kg</h3>
+                        <p class="precio">$3.000</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Cebolla Cabezona Blanca 1kg">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Cebolla Cabezona Blanca 1kg">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Cebolla Cabezona Blanca 1kg al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="21">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/cebollal.webp" alt="Cebolla Larga 500g" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Cebolla Larga 500g</h3>
+                        <p class="precio">$2.200</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Cebolla Larga 500g">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Cebolla Larga 500g">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Cebolla Larga 500g al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="22">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/zanahoria.webp" alt="Zanahoria Fresca 1kg" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Zanahoria Fresca 1kg</h3>
+                        <p class="precio">$2.900</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Zanahoria Fresca 1kg">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Zanahoria Fresca 1kg">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Zanahoria Fresca 1kg al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="23">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/meduro.webp" alt="Plátano Maduro 1kg" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Plátano Maduro 1kg</h3>
+                        <p class="precio">$3.400</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Plátano Maduro 1kg">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Plátano Maduro 1kg">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Plátano Maduro 1kg al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="24">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/aguacate.webp" alt="Aguacate Papelillo Unidad" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Aguacate Papelillo Unidad</h3>
+                        <p class="precio">$4.500</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Aguacate Papelillo Unidad">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Aguacate Papelillo Unidad">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Aguacate Papelillo Unidad al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="25">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/limon.webp" alt="Limón Tahití 1kg" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Limón Tahití 1kg</h3>
+                        <p class="precio">$3.800</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Limón Tahití 1kg">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Limón Tahití 1kg">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Limón Tahití 1kg al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="26">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/naranja.webp" alt="Naranja Tangelo 1kg" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Naranja Tangelo 1kg</h3>
+                        <p class="precio">$3.100</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Naranja Tangelo 1kg">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Naranja Tangelo 1kg">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Naranja Tangelo 1kg al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="27">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/manzana.webp" alt="Manzana Roja 1kg" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Manzana Roja 1kg</h3>
+                        <p class="precio">$7.200</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Manzana Roja 1kg">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Manzana Roja 1kg">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Manzana Roja 1kg al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="28">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/papaya.webp" alt="Papaya Maradol Unidad" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Papaya Maradol Unidad</h3>
+                        <p class="precio">$5.500</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Papaya Maradol Unidad">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Papaya Maradol Unidad">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Papaya Maradol Unidad al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="29">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/cilantro.webp" alt="Cilantro Fresco Manojo" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Cilantro Fresco Manojo</h3>
+                        <p class="precio">$1.500</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Cilantro Fresco Manojo">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Cilantro Fresco Manojo">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Cilantro Fresco Manojo al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="30">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/pimenton.webp" alt="Pimentón Rojo 500g" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Pimentón Rojo 500g</h3>
+                        <p class="precio">$2.800</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Pimentón Rojo 500g">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Pimentón Rojo 500g">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Pimentón Rojo 500g al carrito">Agregar</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="lacteos" tabindex="-1" aria-labelledby="t-lacteos">
+            <h2 id="t-lacteos">Lácteos</h2>
+            <div class="productos-grid">
+                <article class="producto-card" data-id="5">
+                    <div class="producto-imagen">
+
+                        <img src="../assets/img/productos_granero/leche.webp" alt="Leche Entera 1 Litro" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Leche Entera 1 Litro</h3>
+                        <p class="precio">$3.800</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Leche Entera 1 Litro">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Leche Entera 1 Litro">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Leche Entera 1 Litro al carrito">Agregar</button>
+                    </div>
+                </article>
+                <!-- 12 productos adicionales en Lácteos -->
+                <article class="producto-card" data-id="31">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/deslactosada.webp" alt="Leche Deslactosada 1 Litro" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Leche Deslactosada 1 Litro</h3>
+                        <p class="precio">$4.200</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Leche Deslactosada 1 Litro">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Leche Deslactosada 1 Litro">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Leche Deslactosada 1 Litro al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="32">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/queso.webp" alt="Queso Campesino 500g" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Queso Campesino 500g</h3>
+                        <p class="precio">$8.900</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Queso Campesino 500g">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Queso Campesino 500g">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Queso Campesino 500g al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="33">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/doblecrema.webp" alt="Queso Doble Crema 500g" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Queso Doble Crema 500g</h3>
+                        <p class="precio">$9.500</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Queso Doble Crema 500g">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Queso Doble Crema 500g">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Queso Doble Crema 500g al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="34">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/mozzarella.webp" alt="Queso Mozzarella Tajado 250g" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Queso Mozzarella Tajado 250g</h3>
+                        <p class="precio">$6.800</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Queso Mozzarella Tajado 250g">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Queso Mozzarella Tajado 250g">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Queso Mozzarella Tajado 250g al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="35">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/yogur.jpeg" alt="Yogurt de Fresa 1 Litro" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Yogurt de Fresa 1 Litro</h3>
+                        <p class="precio">$6.500</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Yogurt de Fresa 1 Litro">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Yogurt de Fresa 1 Litro">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Yogurt de Fresa 1 Litro al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="36">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/griego.webp" alt="Yogurt Griego Natural 150g" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Yogurt Griego Natural 150g</h3>
+                        <p class="precio">$3.900</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Yogurt Griego Natural 150g">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Yogurt Griego Natural 150g">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Yogurt Griego Natural 150g al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="37">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/kumis.webp" alt="Kumis Entero 1 Litro" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Kumis Entero 1 Litro</h3>
+                        <p class="precio">$6.200</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Kumis Entero 1 Litro">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Kumis Entero 1 Litro">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Kumis Entero 1 Litro al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="38">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/mantequilla.webp" alt="Mantequilla con Sal 250g" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Mantequilla con Sal 250g</h3>
+                        <p class="precio">$7.400</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Mantequilla con Sal 250g">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Mantequilla con Sal 250g">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Mantequilla con Sal 250g al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="39">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/cremaleche.webp" alt="Crema de Leche 200g" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Crema de Leche 200g</h3>
+                        <p class="precio">$3.600</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Crema de Leche 200g">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Crema de Leche 200g">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Crema de Leche 200g al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="40">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/condensada.webp" alt="Leche Condensada 395g" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Leche Condensada 395g</h3>
+                        <p class="precio">$6.900</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Leche Condensada 395g">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Leche Condensada 395g">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Leche Condensada 395g al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="41">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/arequipe.webp" alt="Arequipe Tradicional 250g" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Arequipe Tradicional 250g</h3>
+                        <p class="precio">$5.300</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Arequipe Tradicional 250g">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Arequipe Tradicional 250g">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Arequipe Tradicional 250g al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="42">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/cremauntar.webp" alt="Queso Crema Untable 200g" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Queso Crema Untable 200g</h3>
+                        <p class="precio">$5.900</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Queso Crema Untable 200g">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Queso Crema Untable 200g">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Queso Crema Untable 200g al carrito">Agregar</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="aseo" tabindex="-1" aria-labelledby="t-aseo">
+            <h2 id="t-aseo">Aseo</h2>
+            <div class="productos-grid">
+                <article class="producto-card" data-id="6">
+                    <div class="producto-imagen">
+
+                        <img src="../assets/img/productos_granero/detergentepolvo.jpeg" alt="Detergente en Polvo 1kg" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Detergente en Polvo 1kg</h3>
+                        <p class="precio">$7.900</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Detergente en Polvo 1kg">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Detergente en Polvo 1kg">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Detergente en Polvo 1kg al carrito">Agregar</button>
+                    </div>
+                </article>
+                <!-- 12 productos adicionales en Aseo -->
+                <article class="producto-card" data-id="43">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/jabon-barra.webp" alt="Jabón Azul en Barra 300g" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Jabón Azul en Barra 300g</h3>
+                        <p class="precio">$3.200</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Jabón Azul en Barra 300g">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Jabón Azul en Barra 300g">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Jabón Azul en Barra 300g al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="44">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/suavizante.webp" alt="Suavizante de Ropa 900ml" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Suavizante de Ropa 900ml</h3>
+                        <p class="precio">$6.800</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Suavizante de Ropa 900ml">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Suavizante de Ropa 900ml">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Suavizante de Ropa 900ml al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="45">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/blanqueador.webp" alt="Blanqueador Líquido 1000ml" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Blanqueador Líquido 1000ml</h3>
+                        <p class="precio">$3.900</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Blanqueador Líquido 1000ml">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Blanqueador Líquido 1000ml">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Blanqueador Líquido 1000ml al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="46">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/lavaloza-limon.webp" alt="Lavaloza Líquido Limón 500ml" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Lavaloza Líquido Limón 500ml</h3>
+                        <p class="precio">$4.700</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Lavaloza Líquido Limón 500ml">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Lavaloza Líquido Limón 500ml">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Lavaloza Líquido Limón 500ml al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="47">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/limpiapizo.webp" alt="Limpiador de Pisos Lavanda 1L" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Limpiador de Pisos Lavanda 1L</h3>
+                        <p class="precio">$5.100</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Limpiador de Pisos Lavanda 1L">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Limpiador de Pisos Lavanda 1L">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Limpiador de Pisos Lavanda 1L al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="48">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/papel.webp" alt="Papel Higiénico 4 Rollos" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Papel Higiénico 4 Rollos</h3>
+                        <p class="precio">$6.500</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Papel Higiénico 4 Rollos">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Papel Higiénico 4 Rollos">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Papel Higiénico 4 Rollos al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="49">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/servilletas.webp" alt="Servilletas Blancas x 100" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Servilletas Blancas x 100</h3>
+                        <p class="precio">$2.800</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Servilletas Blancas x 100">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Servilletas Blancas x 100">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Servilletas Blancas x 100 al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="50">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/toallas.jpeg" alt="Toallas de Cocina 2 Rollos" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Toallas de Cocina 2 Rollos</h3>
+                        <p class="precio">$5.900</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Toallas de Cocina 2 Rollos">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Toallas de Cocina 2 Rollos">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Toallas de Cocina 2 Rollos al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="51">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/bolsas.webp" alt="Bolsas de Basura Negras x 10" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Bolsas de Basura Negras x 10</h3>
+                        <p class="precio">$3.500</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Bolsas de Basura Negras x 10">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Bolsas de Basura Negras x 10">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Bolsas de Basura Negras x 10 al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="52">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/esponjas.jpeg" alt="Esponja Multiusos Doble Cara" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Esponja Multiusos Doble Cara</h3>
+                        <p class="precio">$1.800</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Esponja Multiusos Doble Cara">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Esponja Multiusos Doble Cara">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Esponja Multiusos Doble Cara al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="53">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/protex.jpeg" alt="Jabón de Tocador Avena 3 Und" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Jabón de Tocador Avena 3 Und</h3>
+                        <p class="precio">$6.400</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Jabón de Tocador Avena 3 Und">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Jabón de Tocador Avena 3 Und">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Jabón de Tocador Avena 3 Und al carrito">Agregar</button>
+                    </div>
+                </article>
+                <article class="producto-card" data-id="54">
+                    <div class="producto-imagen">
+                        <img src="../assets/img/productos_granero/colgate.jpeg" alt="Crema Dental Triple Acción 90g" width="300" height="300" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Crema Dental Triple Acción 90g</h3>
+                        <p class="precio">$4.900</p>
+                        <div class="cantidad-control">
+                            <button type="button" class="btn-restar" aria-label="Disminuir cantidad de Crema Dental Triple Acción 90g">-</button>
+                            <span class="cantidad" aria-live="polite">1</span>
+                            <button type="button" class="btn-sumar" aria-label="Aumentar cantidad de Crema Dental Triple Acción 90g">+</button>
+                        </div>
+                        <button type="button" class="btn-agregar" aria-label="Agregar Crema Dental Triple Acción 90g al carrito">Agregar</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="container contenedor-pie">
+            <p><img src="../assets/icons/ubicacion.svg" alt="" width="16" height="16"> Calle 10 # 25-30</p>
+            <p>Lun - Dom: 7:00 a.m. a 9:00 p.m.</p>
+            <p>Efectivo • Nequi</p>
+        </div>
+    </footer>
+
+
+    <!-- Carrito lateral compartido. La pagina completa sigue disponible en el menu. -->
+    <dialog id="panel-carrito" class="panel-carrito" aria-labelledby="titulo-panel-carrito">
+        <div class="panel-cabecera">
+            <h2 id="titulo-panel-carrito">Mi carrito <span id="panel-unidades" class="panel-unidades">(0)</span></h2>
+            <button type="button" class="btn-cerrar" aria-label="Cerrar carrito" autofocus>&times;</button>
+        </div>
+        <div class="panel-contenido">
+            <p id="panel-vacio" class="alerta alerta-info">Tu carrito está vacío. Agrega productos del catálogo.</p>
+            <ul id="panel-lista" class="lista-panel" aria-label="Productos en el carrito"></ul>
+        </div>
+        <div class="panel-pie">
+            <p class="panel-total"><strong>Total de productos</strong><strong id="panel-total">$0</strong></p>
+            <p class="nota-domicilio">El costo del domicilio se confirma con el negocio.</p>
+            <a class="btn-granero" href="../pages/carrito.html" id="ir-a-pedido">Ver pedido completo</a>
+            <button type="button" class="btn-granero-borde" id="seguir-comprando">Seguir comprando</button>
+            <button type="button" class="btn-vaciar" id="vaciar-carrito" hidden>Vaciar carrito</button>
+        </div>
+        <p id="estado-panel" class="visually-hidden" role="status"></p>
+    </dialog>
+    <p id="estado-carrito" class="aviso-carrito" role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p class="container alerta alerta-info">Activa JavaScript para agregar productos y preparar un pedido. Puedes consultar el catálogo sin JavaScript.</p></noscript>
+
+    <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../js/productos.js"></script>
+    <script src="../js/contador_y_carrito.js"></script>
+    <script src="../js/buscador.js"></script>
+</body>
+</html>
