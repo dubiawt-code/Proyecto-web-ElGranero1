@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini-Mercado El Granero - Carrito</title>
+    <meta name="description" content="Revisa tu pedido y confirma la entrega a domicilio.">
+    <meta property="og:title" content="Mini-Mercado El Granero - Carrito">
+    <meta property="og:description" content="Revisa tu pedido y confirma la entrega a domicilio.">
+    <meta property="og:type" content="website">
+    <!-- Al publicar: agregar og:image con URL HTTPS absoluta de assets/img/logo.jpg (ver README). -->
+    <link rel="icon" type="image/jpeg" href="../assets/img/logo.jpg">
+    <!-- Bootstrap va ANTES de kit.css -->
+    <link href="../vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/kit.css">
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="encabezado">
+        <div class="container top-bar">
+            <a class="logo" href="../index.html">
+                <img src="../assets/img/logo.jpg" alt="Logo de El Granero, abastos y víveres" width="64" height="86">
+                <span>Mini-Mercado<br>El Granero</span>
+            </a>
+            <form class="buscador" role="search" action="../pages/productos.html" method="get">
+                <label for="buscar" class="visually-hidden">Buscar productos</label>
+                <input id="buscar" name="q" type="search" placeholder="Buscar productos..." maxlength="100">
+                <button type="submit" class="btn-buscar" aria-label="Buscar productos"><img src="../assets/icons/lupa.webp" alt="" width="18" height="18"></button>
+            </form>
+            <a href="carrito.html" id="carrito" aria-label="Ver carrito de compras">
+                <img src="../assets/icons/carrito.webp" alt="" width="24" height="24">
+                <span id="contador-carrito">0</span>
+            </a>
+        </div>
+        <nav class="navbar navbar-expand-md menu-principal border-top" aria-label="Menú principal">
+            <div class="container">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="productos.html">Catálogo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="ofertas.html">Ofertas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../pages/carrito.html" aria-current="page">Carrito</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="contenido" class="container" tabindex="-1">
+        <h1>Tu carrito de compras</h1>
+
+        <section class="resumen-carrito" aria-label="Resumen del carrito">
+            <div class="table-responsive">
+                <table class="table tabla-granero tabla-adaptable" role="table" aria-label="Productos de tu pedido">
+                    <thead role="rowgroup">
+                        <tr role="row">
+                            <th scope="col" role="columnheader">Producto</th>
+                            <th scope="col" role="columnheader">Precio</th>
+                            <th scope="col" role="columnheader">Cantidad</th>
+                            <th scope="col" role="columnheader">Subtotal</th>
+                            <th scope="col" role="columnheader">Eliminar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-carrito" role="rowgroup">
+                        <!-- Los productos agregados se renderizan con contador_y_carrito.js -->
+                    </tbody>
+                </table>
+            </div>
+            <p class="total-pedido"><strong>Total de productos: <span id="total-carrito">$0</span></strong></p>
+            <p id="carrito-vacio" class="alerta alerta-info" hidden>Tu carrito está vacío. <a href="productos.html">Ir al catálogo</a>.</p>
+            <p id="domicilio-info" class="nota-domicilio"></p>
+        </section>
+
+        <section class="formulario-domicilio" aria-labelledby="t-dom">
+            <h2 id="t-dom">Datos para el domicilio (entrega en menos de 30 min)</h2>
+            <p>Prepara tu pedido y revísalo antes de abrir WhatsApp. El negocio debe confirmar disponibilidad, domicilio y pago.</p>
+            <form id="form-pedido" method="post">
+                <label for="nombre" class="form-label">Nombre completo</label>
+                <input type="text" class="form-control" id="nombre" name="nombre" required autocomplete="name" minlength="3" maxlength="100" pattern=".*\S.*" aria-describedby="error-nombre">
+                <p class="msg-error" id="error-nombre">Escribe tu nombre completo (mínimo 3 letras).</p>
+                <label for="direccion" class="form-label">Dirección de entrega</label>
+                <input type="text" class="form-control" id="direccion" name="direccion" required placeholder="Ej: Calle 12 # 20-15" autocomplete="street-address" minlength="6" maxlength="180" pattern=".*\S.*" aria-describedby="error-direccion">
+                <p class="msg-error" id="error-direccion">Escribe la dirección donde entregamos.</p>
+                <label for="telefono" class="form-label">Teléfono / WhatsApp</label>
+                <input type="tel" class="form-control" id="telefono" name="telefono" required inputmode="numeric" pattern="[0-9]{10}" placeholder="3001234567" autocomplete="tel" aria-describedby="error-telefono">
+                <p class="msg-error" id="error-telefono">Escribe un celular de 10 números, sin espacios.</p>
+
+                <label for="metodo-pago" class="form-label">Medio de pago</label>
+                <select id="metodo-pago" name="metodo-pago" class="form-select" required>
+                    <option value="efectivo">Efectivo contra entrega</option>
+                    <option value="nequi">Nequi</option>
+                </select>
+
+                <label for="notas" class="form-label">Observaciones del pedido (opcional)</label>
+                <textarea id="notas" name="notas" class="form-control" rows="3" maxlength="300" placeholder="Ej: Timbrar en el segundo piso"></textarea>
+
+                <button type="submit" class="btn-confirmar" disabled>Preparar pedido a domicilio</button>
+            </form>
+            <div id="resumen-pedido" class="alerta alerta-info resumen-pedido" hidden>
+                <h3 tabindex="-1" id="titulo-resumen">Revisa tu pedido</h3>
+                <p id="texto-pedido" class="texto-pedido"></p>
+                <a id="enlace-pedido" class="btn-granero" target="_blank" rel="noopener noreferrer">Abrir WhatsApp para enviar</a>
+                <p class="nota-domicilio">No se ha enviado ningún pedido todavía. WhatsApp abrirá un borrador para que lo revises y envíes.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="container contenedor-pie">
+            <p><img src="../assets/icons/ubicacion.svg" alt="" width="16" height="16"> Calle 49A Carrera 58B - 37</p>
+            <p>Lun - Dom: 7:00 a.m. a 11:00 p.m.</p>
+            <p>Efectivo, Transferencia y Bancolombia</p>
+        </div>
+    </footer>
+
+
+    <!-- Carrito lateral compartido. La pagina completa sigue disponible en el menu. -->
+    <dialog id="panel-carrito" class="panel-carrito" aria-labelledby="titulo-panel-carrito">
+        <div class="panel-cabecera">
+            <h2 id="titulo-panel-carrito">Mi carrito <span id="panel-unidades" class="panel-unidades">(0)</span></h2>
+            <button type="button" class="btn-cerrar" aria-label="Cerrar carrito" autofocus>&times;</button>
+        </div>
+        <div class="panel-contenido">
+            <p id="panel-vacio" class="alerta alerta-info">Tu carrito está vacío. Agrega productos del catálogo.</p>
+            <ul id="panel-lista" class="lista-panel" aria-label="Productos en el carrito"></ul>
+        </div>
+        <div class="panel-pie">
+            <p class="panel-total"><strong>Total de productos</strong><strong id="panel-total">$0</strong></p>
+            <p class="nota-domicilio">El costo del domicilio se confirma con el negocio.</p>
+            <a class="btn-granero" href="../pages/carrito.html" id="ir-a-pedido">Ver pedido completo</a>
+            <button type="button" class="btn-granero-borde" id="seguir-comprando">Seguir comprando</button>
+            <button type="button" class="btn-vaciar" id="vaciar-carrito" hidden>Vaciar carrito</button>
+        </div>
+        <p id="estado-panel" class="visually-hidden" role="status"></p>
+    </dialog>
+    <p id="estado-carrito" class="aviso-carrito" role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p class="container alerta alerta-info">Activa JavaScript para agregar productos y preparar un pedido. Puedes consultar el catálogo sin JavaScript.</p></noscript>
+
+    <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../js/productos.js"></script>
+    <script src="../js/contador_y_carrito.js"></script>
+    <script src="../js/buscador.js"></script>
+</body>
+</html>
