@@ -1,0 +1,93 @@
+/* ==========================================================
+   kit.css · Mini-Mercado El Granero
+   Variables de la marca + componentes (botones, tarjetas, alertas)
+   Dueño: Samuel Tuberquia (según el README original). Va DESPUÉS de Bootstrap.
+   ========================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Bevan&family=Nunito+Sans:wght@400;600;700&display=swap");
+
+:root {
+  /* --- Paleta --- */
+  --blanco: #ffffff;        /* tarjetas y encabezado */
+  --fondo: #faf8f5;         /* fondo de la página */
+  --crema: #f4efe8;         /* pie y fondo de fotos */
+  --rojo: #b71c1c;          /* logo y botones */
+  --rojo-hover: #8e1414;    /* rojo al pasar el mouse */
+  --texto: #26221f;         /* texto */
+  --borde: #e3dbd0;         /* líneas suaves (derivado de la crema) */
+  --texto-suave: #5e564f;   /* texto secundario (contraste 6:1 sobre blanco) */
+  --borde-campo: #8a8178;    /* borde con contraste para campos */
+  --fondo-error: #fbeaea;
+  --fondo-exito: #eaf4eb;
+  --texto-exito: #1f4a24;
+  --fondo-modal: rgba(38, 34, 31, .55);
+  --verde: #2e6b34;         /* verde del logo: solo para estados "ok" */
+
+  /* --- Tipografía --- */
+  --fuente-titulos: "Bevan", Georgia, "Times New Roman", serif;
+  --fuente-texto: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  /* --- Forma --- */
+  --radio: 10px;
+  --sombra: 0 2px 8px rgba(38, 34, 31, .08);
+
+  /* Enlazamos Bootstrap con la marca: cambiar --rojo cambia todo el sitio */
+  --bs-body-font-family: var(--fuente-texto);
+  --bs-body-color: var(--texto);
+  --bs-body-bg: var(--fondo);
+  --bs-link-color: var(--rojo);
+  --bs-link-hover-color: var(--rojo-hover);
+}
+
+body { font-family: var(--fuente-texto); color: var(--texto); background: var(--fondo); }
+h1, h2, h3 { font-family: var(--fuente-titulos); font-weight: 400; color: var(--texto); }
+h4, h5 { font-weight: 700; }
+/* Los enlaces de texto conservan el contraste y se distinguen sin depender del color. */
+a { color: var(--rojo); }
+a:hover { color: var(--rojo-hover); }
+[hidden] { display: none !important; }
+button:disabled { opacity: .65; cursor: not-allowed; }
+img { max-width: 100%; height: auto; }
+
+/* ---------- Foco visible (accesibilidad) ---------- */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [tabindex="-1"]:focus-visible, .form-control:focus, .form-select:focus {
+  outline: 3px solid var(--texto);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--blanco);
+}
+
+/* ---------- Botones ----------
+   .btn-granero         botón principal (rojo)
+   .btn-granero-borde   botón secundario (borde rojo)
+   .btn-agregar / .btn-catalogo / .btn-confirmar: nombres que ya usan el HTML y el JS */
+.btn-granero, .btn-agregar, .btn-catalogo, .btn-confirmar {
+  display: inline-block; background: var(--rojo); color: var(--blanco);
+  border: 2px solid var(--rojo); border-radius: var(--radio);
+  font-weight: 700; padding: .55rem 1.2rem; min-height: 44px;
+  text-decoration: none; cursor: pointer; transition: background .15s;
+}
+.btn-granero:hover, .btn-agregar:hover, .btn-catalogo:hover, .btn-confirmar:hover,
+.btn-granero:focus-visible, .btn-agregar:focus-visible, .btn-catalogo:focus-visible, .btn-confirmar:focus-visible {
+  background: var(--rojo-hover); border-color: var(--rojo-hover); color: var(--blanco);
+}
+.btn-granero-borde {
+  display: inline-block; background: var(--blanco); color: var(--rojo);
+  border: 2px solid var(--rojo); border-radius: var(--radio);
+  font-weight: 700; padding: .5rem 1rem; min-height: 44px; text-decoration: none;
+}
+.btn-granero-borde:hover, .btn-granero-borde:focus-visible { background: var(--rojo); color: var(--blanco); }
+
+/* ---------- Tarjeta ---------- */
+.tarjeta, .producto-card, .categoria-card {
+  background: var(--blanco); border: 1px solid var(--borde);
+  border-radius: var(--radio); box-shadow: var(--sombra);
+}
+
+/* ---------- Alertas ---------- */
+.alerta { border-radius: var(--radio); padding: .8rem 1rem; border: 1px solid; font-weight: 600; }
+.alerta-ok { background: var(--fondo-exito); border-color: var(--verde); color: var(--texto-exito); }
+.alerta-info { background: var(--crema); border-color: var(--borde); color: var(--texto); }
+.alerta-error { background: var(--fondo-error); border-color: var(--rojo); color: var(--rojo-hover); }
+
+/* ---------- Precio ---------- */
+.precio { color: var(--rojo); font-weight: 700; font-size: 1.15rem; margin: 0; }
