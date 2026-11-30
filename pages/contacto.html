@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini-Mercado El Granero - Contacto</title>
+    <meta name="description" content="Dirección, horario, WhatsApp y mapa de El Granero.">
+    <meta property="og:title" content="Mini-Mercado El Granero - Contacto">
+    <meta property="og:description" content="Dirección, horario, WhatsApp y mapa de El Granero.">
+    <meta property="og:type" content="website">
+    <!-- Al publicar: agregar og:image con URL HTTPS absoluta de assets/img/logo.jpg (ver README). -->
+    <link rel="icon" type="image/jpeg" href="../assets/img/logo.jpg">
+    <!-- Bootstrap va ANTES de kit.css -->
+    <link href="../vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/kit.css">
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="encabezado">
+        <div class="container top-bar">
+            <a class="logo" href="../index.html">
+                <img src="../assets/img/logo.jpg" alt="Logo de El Granero, abastos y víveres" width="64" height="86">
+                <span>Mini-Mercado<br>El Granero</span>
+            </a>
+            <form class="buscador" role="search" action="../pages/productos.html" method="get">
+                <label for="buscar" class="visually-hidden">Buscar productos</label>
+                <input id="buscar" name="q" type="search" placeholder="Buscar productos..." maxlength="100">
+                <button type="submit" class="btn-buscar" aria-label="Buscar productos"><img src="../assets/icons/lupa.webp" alt="" width="18" height="18"></button>
+            </form>
+            <a href="carrito.html" id="carrito" aria-label="Ver carrito de compras">
+                <img src="../assets/icons/carrito.webp" alt="" width="24" height="24">
+                <span id="contador-carrito">0</span>
+            </a>
+        </div>
+        <nav class="navbar navbar-expand-md menu-principal border-top" aria-label="Menú principal">
+            <div class="container">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="productos.html">Catálogo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="ofertas.html">Ofertas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html" aria-current="page">Contacto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../pages/carrito.html">Carrito</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="contenido" class="container" tabindex="-1">
+        <section aria-labelledby="t-c">
+            <h1 id="t-c">Contáctanos</h1>
+            <p>¿Tienes dudas o deseas hacer un pedido directo? Escríbenos o visítanos:</p>
+            <ul class="datos-contacto">
+                <li><strong>Dirección:</strong> Calle 49A Carrera 58B - 37</li>
+                <li><strong>Horario:</strong> Lunes a domingo de 7:00 a.m. a 11:00 p.m.</li>
+                <li><strong>Medios de pago:</strong> Efectivo, Transferencia y Corresponsal Bancolombia</li>
+                <li><strong>Correo electrónico:</strong> <a href="mailto:pedidos@elgranero.com">pedidos@elgranero.com</a></li>
+                <li><strong>WhatsApp:</strong> <a href="https://wa.me/573003774094" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a></li>
+            </ul>
+            <h2 class="h5">Ubicación en el mapa</h2>
+            <div class="mapa">
+                <iframe title="Mapa con la ubicación de El Granero" src="https://maps.google.com/maps?q=6.3329029,-75.5648744&z=18&output=embed" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+        </section>
+
+        <section class="form-contacto" aria-labelledby="t-m">
+            <h2 id="t-m">Envíanos un mensaje</h2>
+            <p>El mensaje se abrirá en tu aplicación de correo; no se envía automáticamente desde esta página.</p>
+            <form id="form-contacto" action="mailto:pedidos@elgranero.com" method="post" enctype="text/plain">
+                <label for="c-nombre" class="form-label">Nombre</label>
+                <input type="text" class="form-control" id="c-nombre" name="c-nombre" required autocomplete="name" minlength="3" maxlength="100" pattern=".*\S.*" aria-describedby="error-c-nombre">
+                <p class="msg-error" id="error-c-nombre">Escribe tu nombre (mínimo 3 letras).</p>
+                <label for="c-correo" class="form-label">Correo electrónico</label>
+                <input type="email" class="form-control" id="c-correo" name="c-correo" required autocomplete="email" aria-describedby="error-c-correo">
+                <p class="msg-error" id="error-c-correo">Escribe un correo válido, por ejemplo nombre@correo.com.</p>
+
+                <label for="c-mensaje" class="form-label">Mensaje</label>
+                <textarea id="c-mensaje" name="mensaje" class="form-control" rows="4" required minlength="10" maxlength="1000" aria-describedby="error-c-mensaje"></textarea>
+                <p class="msg-error" id="error-c-mensaje">Escribe un mensaje de al menos 10 letras.</p>
+
+                <button type="submit" class="btn-confirmar">Enviar mensaje</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="container contenedor-pie">
+            <p><img src="../assets/icons/ubicacion.svg" alt="" width="16" height="16"> Calle 49 A Carrera 58</p>
+            <p>Lun - Dom: 7:00 a.m. a 9:00 p.m.</p>
+            <p>Efectivo • Nequi</p>
+        </div>
+    </footer>
+
+
+    <!-- Carrito lateral compartido. La pagina completa sigue disponible en el menu. -->
+    <dialog id="panel-carrito" class="panel-carrito" aria-labelledby="titulo-panel-carrito">
+        <div class="panel-cabecera">
+            <h2 id="titulo-panel-carrito">Mi carrito <span id="panel-unidades" class="panel-unidades">(0)</span></h2>
+            <button type="button" class="btn-cerrar" aria-label="Cerrar carrito" autofocus>&times;</button>
+        </div>
+        <div class="panel-contenido">
+            <p id="panel-vacio" class="alerta alerta-info">Tu carrito está vacío. Agrega productos del catálogo.</p>
+            <ul id="panel-lista" class="lista-panel" aria-label="Productos en el carrito"></ul>
+        </div>
+        <div class="panel-pie">
+            <p class="panel-total"><strong>Total de productos</strong><strong id="panel-total">$0</strong></p>
+            <p class="nota-domicilio">El costo del domicilio se confirma con el negocio.</p>
+            <a class="btn-granero" href="../pages/carrito.html" id="ir-a-pedido">Ver pedido completo</a>
+            <button type="button" class="btn-granero-borde" id="seguir-comprando">Seguir comprando</button>
+            <button type="button" class="btn-vaciar" id="vaciar-carrito" hidden>Vaciar carrito</button>
+        </div>
+        <p id="estado-panel" class="visually-hidden" role="status"></p>
+    </dialog>
+    <p id="estado-carrito" class="aviso-carrito" role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p class="container alerta alerta-info">Activa JavaScript para agregar productos y preparar un pedido. Puedes consultar el catálogo sin JavaScript.</p></noscript>
+
+    <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../js/productos.js"></script>
+    <script src="../js/contador_y_carrito.js"></script>
+    <script src="../js/buscador.js"></script>
+</body>
+</html>
