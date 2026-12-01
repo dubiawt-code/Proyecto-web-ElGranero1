@@ -103,7 +103,52 @@ section[id], #categorias { scroll-margin-top: 1rem; }
 @media (min-width: 576px) { .formulario-domicilio .btn-confirmar, .form-contacto .btn-confirmar { width: auto; } }
 
 /* ===== contacto.html ===== */
-.datos-contacto { list-style: none; padding: 0; display: grid; gap: .75rem; }
+/* Fichas de contacto: reutilizan la paleta y los componentes del kit. */
+.datos-contacto {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.datos-contacto > li {
+  min-width: 0;
+  padding: 1rem 1.25rem;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-top: 4px solid var(--rojo);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.datos-contacto > li > strong {
+  display: block;
+  margin-bottom: .35rem;
+  color: var(--rojo);
+  font-size: 1.05rem;
+}
+.datos-contacto > li > a {
+  display: inline-block;
+  max-width: 100%;
+  min-height: 44px;
+  padding-block: .5rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  overflow-wrap: anywhere;
+}
+/* En pantallas medianas y grandes, las fichas se distribuyen en dos columnas. */
+@media (min-width: 576px) {
+  .datos-contacto {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* Si hay un número impar de fichas, la última ocupa toda la fila. */
+  .datos-contacto > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
 .mapa { position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 420px; border-radius: var(--radio); overflow: hidden; border: 1px solid var(--borde); }
 .mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
@@ -211,10 +256,6 @@ body.carrito-abierto { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
-
-
-
-
 
 /* Boton de desplazamiento interactivo */
 
